@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Scratch Page – Data Viz & Hobbies</title>
+  <link rel="stylesheet" href="scratch-styles.css" />
+
+  <!-- Tableau Embedding API v3 -->
+  <script
+    type="module"
+    src="https://public.tableau.com/javascripts/api/tableau.embedding.3.latest.min.js">
+  </script>
+</head>
+<body>
+  <header class="scratch-header">
+    <h1>A Little More</h1>
+    <p>
+      <a href="index.html">← Back to Professional Résumé</a> ·
+      <a href="#resources">Jump to Resources</a> ·
+      <a href="app.html">Riddle Generator App</a>
+    </p>
+  </header>
+
+  <main class="scratch-container">
+    <!-- DIV #1: main content block -->
+    <section class="scratch-section">
+      <h2>Get to Know McKay</h2>
+      <p>
+        I am a 22 year old student at Brigham Young University studying Accounting.
+        In my free time, I enjoy sports, movies, and doing anything outdoors. 
+      </p>
+
+      <div class="scratch-highlight">
+        I am very interested in movies and tv shows. It is an extremely fun hobby of mine and a big part of my life.
+        I love discussing plot points, characters, and theories with others who share the same passion.
+      </div>
+
+      <h3>Some of my Favorite Genres:</h3>
+
+      <!-- Ordered list with an embedded unordered list -->
+      <ol>
+        <li>
+          Superhero
+          <ul>
+            <li>Daredevil (TV Show)</li>
+            <li>Captain America: The Winter Soldier</li>
+            <li>The Dark Knight</li>
+          </ul>
+        </li>
+        <li>Comedy
+            <ul>
+            <li>Hot Rod</li>
+            <li>Tommy Boy</li>
+            <li>Happy Gilmore</li>
+          </ul>
+        </li>
+        <li>Psychological Thriller
+            <ul>
+            <li>Shutter Island</li>
+            <li>Inception</li>
+            <li>The Prestige</li>
+          </ul>
+        </li>
+        <li>Based on True Story
+            <ul>
+            <li>Hacksaw Ridge</li>
+            <li>Ford V. Ferrari</li>
+            <li>Moneyball</li>
+          </ul>
+        </li>
+        <li>Romantic Comedy
+            <ul>
+            <li>Hitch</li>
+            <li>Crazy Stupid Love</li>
+            <li>Just Go With It</li>
+          </ul>
+        </li>
+      </ol>
+    </section>
+
+    <!-- DIV #2: sidebar-like block with image -->
+    <aside class="scratch-sidebar">
+      <h2>My Family</h2>
+      <p>
+        This is a picture of my family and me taken a few years ago. We love spending time together,
+        whether that’s going on trips, playing games, or just hanging out at home.
+      </p>
+      <p>
+       Left-to-Right (Top): Aaron (Brother-in-law), Cody (Brother), Me, Logan (Brother-in-law).
+       Left-to-Right (Bottom): Tayla (Sister), Dad, Rose, Mom, Alix (Sister).
+      </p>
+      <img
+        src= images/IMG_1654.jpg
+        alt="My Family"
+        style="height: 1000px; border-radius: 12px;"
+      />
+    </aside>
+
+    <!-- DIV #3: section with embedded YouTube -->
+    <section class="scratch-section" id="resources">
+      <h2>Just a Quick Classic</h2>
+
+      <!-- Embedded YouTube video -->
+      <div class="embed-container" aria-label="YouTube Tableau tutorial">
+        <iframe
+        src="https://www.youtube.com/embed/Zce-QT7MGSE?si=vJfH6K50j3xIKn_S" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen>
+        </iframe>
+      </div>
+
+      <div class="back-to-top">
+        <a href="#top">Back to top ↑</a>
+      </div>
+    </section>
+
+    <!-- Tableau viz embed section -->
+    <section class="scratch-section">
+      <h2>Live Tableau Graph</h2>
+
+      <div class="embed-container">
+        <tableau-viz
+          id="tableauViz"
+          src="https://public.tableau.com/views/Superstore_embedded_800x800/Overview"
+          toolbar="bottom"
+          hide-tabs>
+        </tableau-viz>
+      </div>
+    </section>
+
+    <section class="scratch-section">
+      <h2>Mini Web App</h2>
+      <p>
+        <a href="app.html">Try the Riddle Generator App →</a>
+      </p>
+    </section>
+  </main>
+</body>
+</html>

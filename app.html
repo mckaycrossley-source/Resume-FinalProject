@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Riddle Generator App</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: linear-gradient(145deg, #e0f2fe, #fce7f3);
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #1f2933;
+    }
+    .app-container {
+      background-color: #ffffff;
+      border-radius: 20px;
+      max-width: 500px;
+      width: 90%;
+      padding: 2rem 2.25rem;
+      box-shadow: 0 16px 40px rgba(15, 23, 42, 0.2);
+      text-align: center;
+    }
+    h1 {
+      margin-top: 0;
+      margin-bottom: 0.5rem;
+      font-size: 1.8rem;
+    }
+    p.subtitle {
+      margin-top: 0;
+      margin-bottom: 1.5rem;
+      color: #6b7280;
+      font-size: 0.95rem;
+    }
+    .riddle-card {
+      background-color: #eff6ff;
+      border-radius: 14px;
+      padding: 1.25rem 1.5rem;
+      text-align: left;
+      margin-bottom: 1rem;
+    }
+    .riddle-question {
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+    }
+    .riddle-answer {
+      margin-top: 0.2rem;
+      color: #374151;
+    }
+    .answer-hidden {
+      filter: blur(4px);
+      user-select: none;
+    }
+    .meta {
+      font-size: 0.8rem;
+      color: #6b7280;
+      margin-top: 0.5rem;
+    }
+    button {
+      border: none;
+      border-radius: 999px;
+      padding: 0.6rem 1.4rem;
+      font-size: 0.95rem;
+      cursor: pointer;
+      background-color: #2563eb;
+      color: #ffffff;
+      margin: 0.25rem;
+      transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.1s ease;
+    }
+    button.secondary {
+      background-color: #f97316;
+    }
+    button:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.35);
+      background-color: #1d4ed8;
+    }
+    button.secondary:hover {
+      box-shadow: 0 6px 18px rgba(249, 115, 22, 0.35);
+      background-color: #ea580c;
+    }
+    a.back-link {
+      display: inline-block;
+      margin-top: 1.25rem;
+      font-size: 0.9rem;
+      color: #2563eb;
+      text-decoration: none;
+    }
+    a.back-link:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <h1>Riddle Generator</h1>
+    <p class="subtitle">
+      Click <strong>New Riddle</strong> to get a random question. Try to solve it before revealing the answer!
+    </p>
+
+    <div class="riddle-card">
+      <div class="riddle-question" id="question">
+        Click "New Riddle" to get started.
+      </div>
+      <div class="riddle-answer answer-hidden" id="answer">
+        The answer will appear here.
+      </div>
+    </div>
+
+    <div>
+      <button id="newRiddleBtn">New Riddle</button>
+      <button id="toggleAnswerBtn" class="secondary">Show Answer</button>
+    </div>
+
+    <div class="meta" id="metaText">
+      Riddles shown: <span id="count">0</span>
+    </div>
+
+    <a href="scratch.html" class="back-link">← Back to Scratch Page</a>
+  </div>
+
+  <script>
+    const riddles = [
+      {
+        question: "What has to be broken before you can use it?",
+        answer: "An egg."
+      },
+      {
+        question: "I’m tall when I’m young and short when I’m old. What am I?",
+        answer: "A candle."
+      },
+      {
+        question: "What gets wetter the more it dries?",
+        answer: "A towel."
+      },
+      {
+        question: "What has many keys but can’t open a single lock?",
+        answer: "A piano."
+      },
+      {
+        question: "I’m light as a feather, yet the strongest person can’t hold me for much longer than a minute. What am I?",
+        answer: "Your breath."
+      },
+      {
+        question: "What can you catch but not throw?",
+        answer: "A cold."
+      }
+    ];
+
+    const questionEl = document.getElementById("question");
+    const answerEl = document.getElementById("answer");
+    const newRiddleBtn = document.getElementById("newRiddleBtn");
+    const toggleAnswerBtn = document.getElementById("toggleAnswerBtn");
+    const countEl = document.getElementById("count");
+
+    let currentIndex = null;
+    let riddlesShown = 0;
+    let answerVisible = false;
+
+    function getRandomIndex() {
+      if (riddles.length === 1) return 0;
+      let idx;
+      do {
+        idx = Math.floor(Math.random() * riddles.length);
+      } while (idx === currentIndex);
+      return idx;
+    }
+
+    function updateRiddle() {
+      currentIndex = getRandomIndex();
+      const riddle = riddles[currentIndex];
+
+      questionEl.textContent = riddle.question;
+      answerEl.textContent = riddle.answer;
+      answerVisible = false;
+      answerEl.classList.add("answer-hidden");
+      toggleAnswerBtn.textContent = "Show Answer";
+
+      riddlesShown++;
+      countEl.textContent = riddlesShown;
+    }
+
+    function toggleAnswer() {
+      answerVisible = !answerVisible;
+      if (answerVisible) {
+        answerEl.classList.remove("answer-hidden");
+        toggleAnswerBtn.textContent = "Hide Answer";
+      } else {
+        answerEl.classList.add("answer-hidden");
+        toggleAnswerBtn.textContent = "Show Answer";
+      }
+    }
+
+    newRiddleBtn.addEventListener("click", updateRiddle);
+    toggleAnswerBtn.addEventListener("click", toggleAnswer);
+  </script>
+</body>
+</html>
